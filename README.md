@@ -11,7 +11,7 @@ The **Piloterr Capterra Scraper API** lets you extract public data from Capterra
 - **Capterra Reviews API** — Reviews for one Capterra product.
 - **Capterra Search API** — Products listed in one Capterra category.
 
-Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
+Use it for lead generation, CRM enrichment, market mapping, investment research or job market analytics.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
@@ -353,11 +353,11 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 
 ## Practical use cases
 
-- **Price monitoring** — Track prices, promotions and availability over time to react to competitors.
-- **Assortment & catalog tracking** — Follow new products, delisted items and category changes.
-- **Competitor analysis** — Benchmark ranges, brands and positioning across retailers.
-- **Product research** — Spot best-sellers and trends from search results.
-- **Catalog enrichment** — Pull titles, images and attributes into your PIM or marketplace listings.
+- **Lead generation** — Build target account lists from public company data.
+- **CRM enrichment** — Keep firmographics, websites and descriptions up to date.
+- **Market mapping** — Map competitors and segments across countries and industries.
+- **Investment research** — Screen companies, funding and signals for deal flow.
+- **Job market analytics** — Track hiring, roles and salaries where available.
 
 ## Why Piloterr?
 
@@ -415,12 +415,12 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
-- [Jobs Scraper API](https://github.com/piloterr/jobs-scraper)
-- [About You Scraper API](https://github.com/piloterr/aboutyou-scraper)
-- [Action Scraper API](https://github.com/piloterr/action-scraper)
-- [Adidas Scraper API](https://github.com/piloterr/adidas-scraper)
-- [Aeromotors Scraper API](https://github.com/piloterr/aeromotors-scraper)
-- [Aldi Scraper API](https://github.com/piloterr/aldi-scraper)
+- [ClearedJobs Scraper API](https://github.com/piloterr/clearedjobs-scraper)
+- [Company Database Scraper API](https://github.com/piloterr/company-data-api)
+- [Crunchbase Scraper API](https://github.com/piloterr/crunchbase-scraper)
+- [Europages Scraper API](https://github.com/piloterr/europages-scraper)
+- [Fiverr Scraper API](https://github.com/piloterr/fiverr-scraper)
+- [Franchise Direct Scraper API](https://github.com/piloterr/franchisedirect-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
