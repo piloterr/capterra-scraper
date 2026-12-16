@@ -15,8 +15,8 @@ Use it for lead generation, CRM enrichment, market mapping, investment research 
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Capterra Reviews API](#capterra-reviews-api) | `/v2/capterra/reviews` | 2 | Reviews for one Capterra product. query is the product URL, for example https |
-| [Capterra Search API](#capterra-search-api) | `/v2/capterra/search` | 1 | Products listed in one Capterra category. query is the category slug, for example project-management-software, or the category URL. page starts at 1. Each result has product_id, name, url, reviews_url, logo, rating, review_count, rating_breakdown, description, and features. pagination.next is the next page of the same category. |
+| [Capterra Reviews API](#capterra-reviews-api) | `/v2/capterra/reviews` | 100 | Reviews for one Capterra product. query is the product URL, for example https |
+| [Capterra Search API](#capterra-search-api) | `/v2/capterra/search` | 100 | Products listed in one Capterra category. query is the category slug, for example project-management-software, or the category URL. page starts at 1. Each result has product_id, name, url, reviews_url, logo, rating, review_count, rating_breakdown, description, and features. pagination.next is the next page of the same category. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Reviews for one Capterra product. query is the product URL, for example https://www.capterra.com/p/211559/Trello/, or the numeric product id. page starts at 1. Each result has title, date, reviewer_name, reviewer_role, reviewer_usage_duration, ratings, review_body, pros, and cons. ratings.overall is the score on the card. pagination.next is the next page of reviews.
 
-`GET | POST https://api.piloterr.com/v2/capterra/reviews` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/capterra/reviews` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -188,7 +188,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Products listed in one Capterra category. query is the category slug, for example project-management-software, or the category URL. page starts at 1. Each result has product_id, name, url, reviews_url, logo, rating, review_count, rating_breakdown, description, and features. pagination.next is the next page of the same category.
 
-`GET | POST https://api.piloterr.com/v2/capterra/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/capterra/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -379,7 +379,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/capterra/reviews` **2**, `/v2/capterra/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/capterra/reviews` **100**, `/v2/capterra/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Capterra API return?
 
