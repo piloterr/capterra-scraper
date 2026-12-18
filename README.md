@@ -8,15 +8,15 @@
 
 The **Piloterr Capterra Scraper API** lets you extract public data from Capterra as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Capterra Reviews API** — Reviews for one Capterra product.
-- **Capterra Search API** — Products listed in one Capterra category.
+- **Capterra Reviews API** — Capterra reviews API: paginated reviews for a Capterra product by URL or ID, with title, date, reviewer role, ratings, review text, pros and cons.
+- **Capterra Search API** — Capterra category API: list software products in a Capterra category with name, logo, rating, review count, description, features and pagination.
 
 Use it for lead generation, CRM enrichment, market mapping, investment research or job market analytics.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Capterra Reviews API](#capterra-reviews-api) | `/v2/capterra/reviews` | 100 | Reviews for one Capterra product. query is the product URL, for example https |
-| [Capterra Search API](#capterra-search-api) | `/v2/capterra/search` | 100 | Products listed in one Capterra category. query is the category slug, for example project-management-software, or the category URL. page starts at 1. Each result has product_id, name, url, reviews_url, logo, rating, review_count, rating_breakdown, description, and features. pagination.next is the next page of the same category. |
+| [Capterra Reviews API](#capterra-reviews-api) | `/v2/capterra/reviews` | 100 | Capterra reviews API |
+| [Capterra Search API](#capterra-search-api) | `/v2/capterra/search` | 100 | Capterra category API |
 
 ## Table of contents
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Capterra Reviews API
 
-Reviews for one Capterra product. query is the product URL, for example https://www.capterra.com/p/211559/Trello/, or the numeric product id. page starts at 1. Each result has title, date, reviewer_name, reviewer_role, reviewer_usage_duration, ratings, review_body, pros, and cons. ratings.overall is the score on the card. pagination.next is the next page of reviews.
+Capterra reviews API: paginated reviews for a Capterra product by URL or ID, with title, date, reviewer role, ratings, review text, pros and cons.
 
 `GET | POST https://api.piloterr.com/v2/capterra/reviews` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -186,7 +186,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Capterra Search API
 
-Products listed in one Capterra category. query is the category slug, for example project-management-software, or the category URL. page starts at 1. Each result has product_id, name, url, reviews_url, logo, rating, review_count, rating_breakdown, description, and features. pagination.next is the next page of the same category.
+Capterra category API: list software products in a Capterra category with name, logo, rating, review count, description, features and pagination.
 
 `GET | POST https://api.piloterr.com/v2/capterra/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
