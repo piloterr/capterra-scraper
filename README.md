@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Capterra Scraper API by Piloterr – scrape Capterra data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=capterra-scraper"><img src="images/banner.png" alt="Capterra Scraper API by Piloterr – scrape Capterra data as JSON" width="100%"></a>
 </p>
 
 # Capterra Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=capterra-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Capterra Scraper API** lets you extract public data from Capterra as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Capterra Reviews API** — Capterra reviews API: paginated reviews for a Capterra product by URL or ID, with title, date, reviewer role, ratings, review text, pros and cons.
-- **Capterra Search API** — Capterra category API: list software products in a Capterra category with name, logo, rating, review count, description, features and pagination.
+- **Capterra Reviews API** — Get user reviews of a software product on Capterra, with ratings, pros, cons and reviewer role, from its URL or id, to follow customer feedback.
+- **Capterra Search API** — List the software of a Capterra category with rating, review count, description and features, from a category slug or URL, to compare tools.
 
 Use it for lead generation, CRM enrichment, market mapping, investment research or job market analytics.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Capterra Reviews API](#capterra-reviews-api) | `/v2/capterra/reviews` | 100 | Capterra reviews API |
-| [Capterra Search API](#capterra-search-api) | `/v2/capterra/search` | 100 | Capterra category API |
+| [Capterra Reviews API](#capterra-reviews-api) | `/v2/capterra/reviews` | 100 | Get user reviews of a software product on Capterra, with ratings, pros, cons and reviewer role, from its URL or id, to follow customer feedback. |
+| [Capterra Search API](#capterra-search-api) | `/v2/capterra/search` | 100 | List the software of a Capterra category with rating, review count, description and features, from a category slug or URL, to compare tools. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for lead generation, CRM enrichment, market mapping, investment research 
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=capterra-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Capterra Reviews API
 
-Capterra reviews API: paginated reviews for a Capterra product by URL or ID, with title, date, reviewer role, ratings, review text, pros and cons.
+Get user reviews of a software product on Capterra, with ratings, pros, cons and reviewer role, from its URL or id, to follow customer feedback.
 
 `GET | POST https://api.piloterr.com/v2/capterra/reviews` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,9 +55,9 @@ Capterra reviews API: paginated reviews for a Capterra product by URL or ID, wit
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Product URL or numeric product id. |
-| `page` | number | — | Page number, starting at 1 |
-| `return_page_source` | boolean | — | Return the page HTML instead of the parsed reviews |
+| `query` | string | ✅ | Product URL on capterra.com with /p/ and the product id, or the numeric id alone. |
+| `page` | number | — | Page number, from 1. Default 1. |
+| `return_page_source` | boolean | — | When true, returns the page HTML in result instead of the parsed reviews. |
 
 ### Python example
 
@@ -167,7 +167,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Reviews of the page: title, date, reviewer_name, reviewer_role, reviewer_industry, reviewer_usage_duration, reviewer_avatar, ratings (overall, ease_of_use, feat |
 | `results[].cons` | string |  |
 | `results[].date` | string |  |
 | `results[].pros` | string |  |
@@ -177,7 +177,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].reviewer_name` | string |  |
 | `results[].reviewer_role` | string |  |
 | `results[].reviewer_usage_duration` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (number of reviews read on this page), total_pages, total_results (always null) and next (Capterra URL of the next page, null on the last one). |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -186,7 +186,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Capterra Search API
 
-Capterra category API: list software products in a Capterra category with name, logo, rating, review count, description, features and pagination.
+List the software of a Capterra category with rating, review count, description and features, from a category slug or URL, to compare tools.
 
 `GET | POST https://api.piloterr.com/v2/capterra/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -194,9 +194,9 @@ Capterra category API: list software products in a Capterra category with name, 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Category slug or category URL. Example: project-management-software |
-| `page` | number | — | Page number, starting at 1 |
-| `return_page_source` | boolean | — | Return the page HTML instead of the parsed listing |
+| `query` | string | ✅ | Category slug or category page URL on capterra.com. Not a free text search. |
+| `page` | number | — | Page number, from 1. Default 1. |
+| `return_page_source` | boolean | — | When true, returns the page HTML in result instead of the parsed list. |
 
 ### Python example
 
@@ -284,24 +284,45 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://www.capterra.com/p/10006924/Structure/",
-      "logo": "https://gdm-catalog-fmapi-prod.imgix.net/ProductLogo/b0ec49dc-1c95-4f77-8e07-7a31ce5de49b.jpeg?auto=format%2Ccompress&fit=max&w=256&q=75&…",
-      "name": "Axonator",
-      "rating": 5,
+      "url": "https://www.capterra.com/p/5923/Celoxis/",
+      "logo": "https://gdm-catalog-fmapi-prod.imgix.net/ProductLogo/4e99765c-75ea-4a05-98ff-4d9a7288e686.png?auto=format%2Ccompress&fit=max&w=256&q=75&c…",
+      "name": "Celoxis",
+      "rating": 4.5,
       "features": [
         "Access Controls/Permissions",
         "Calendar Management"
       ],
-      "product_id": "10006924",
-      "description": "Structure: Excel in Project Management. Collaborate, track, and gain insights with the ultimate Jira project management tool.",
-      "reviews_url": "https://www.capterra.com/p/10006924/Structure/reviews",
-      "review_count": 1,
+      "product_id": "5923",
+      "description": "Manage projects, resources, and financials in one system, with built-in PPM and BI-grade reporting from live project data.",
+      "reviews_url": "https://www.capterra.com/p/5923/Celoxis/reviews",
+      "review_count": 575,
       "rating_breakdown": {
-        "overall": 5,
-        "features": 5,
-        "ease_of_use": 5,
-        "value_for_money": 5,
-        "customer_service": 5
+        "overall": 4.5,
+        "features": 4.4,
+        "ease_of_use": 4.4,
+        "value_for_money": 4.4,
+        "customer_service": 4.5
+      }
+    },
+    {
+      "url": "https://www.capterra.com/p/19319/JIRA/",
+      "logo": "https://gdm-catalog-fmapi-prod.imgix.net/ProductLogo/e1b492c5-8a97-4b86-a422-d317b2480afa.png?auto=format%2Ccompress&fit=max&w=256&q=75&c…",
+      "name": "Jira",
+      "rating": 4.4,
+      "features": [
+        "Access Controls/Permissions",
+        "Calendar Management"
+      ],
+      "product_id": "19319",
+      "description": "Jira is a project management tool for all teams to collaboratively plan, track, and manage projects, customize workflows, and more.",
+      "reviews_url": "https://www.capterra.com/p/19319/JIRA/reviews",
+      "review_count": 15781,
+      "rating_breakdown": {
+        "overall": 4.4,
+        "features": 4.4,
+        "ease_of_use": 4.1,
+        "value_for_money": 4.3,
+        "customer_service": 4.2
       }
     }
   ],
@@ -309,7 +330,7 @@ Example response from the API reference, abridged — real values depend on the 
     "next": "https://www.capterra.com/project-management-software/?page=2",
     "page": 1,
     "per_page": 25,
-    "total_pages": 35,
+    "total_pages": 30,
     "total_results": null
   }
 }
@@ -319,18 +340,18 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Products of the page: product_id, name, url, reviews_url, logo, rating, review_count, rating_breakdown (overall, ease_of_use, customer_service, features, value_ |
 | `results[].url` | string |  |
 | `results[].logo` | string |  |
 | `results[].name` | string |  |
-| `results[].rating` | integer |  |
+| `results[].rating` | number |  |
 | `results[].features` | string[] |  |
 | `results[].product_id` | string |  |
 | `results[].description` | string |  |
 | `results[].reviews_url` | string |  |
 | `results[].review_count` | integer |  |
 | `results[].rating_breakdown` | object |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (number of products read on this page), total_pages, total_results (always null) and next (Capterra URL of the next page, null on the last one). |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -364,7 +385,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Capterra plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Capterra plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=capterra-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -380,7 +401,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/capterra/reviews` **100**, `/v2/capterra/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/capterra/reviews` **100**, `/v2/capterra/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=capterra-scraper) for plans.
 
 ### What data does the Capterra API return?
 
@@ -427,20 +448,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=capterra-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=capterra-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=capterra-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=capterra-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Capterra is a trademark of its respective owner. This repository is not affiliated with or endorsed by Capterra. Examples are released under the MIT license.</sub>
